@@ -6,7 +6,7 @@ import { getSummary } from '../http/get-summary'
 import { InOrbitIcon } from './in-orbit-icon'
 import { PendingGoals } from './pending-goals'
 import { Button } from './ui/button'
-import { DialogClose } from './ui/dialog'
+import { DialogTrigger } from './ui/dialog'
 import { Progress, ProgressIndicator } from './ui/progress-bar'
 import { Separator } from './ui/separator'
 
@@ -36,12 +36,12 @@ export const Summary = () => {
             {firstDayOfWeek} - {lastDayOfWeek}
           </span>
         </div>
-        <DialogClose asChild>
+        <DialogTrigger asChild>
           <Button size="sm">
             <Plus className="size-4" />
             Cadastrar meta
           </Button>
-        </DialogClose>
+        </DialogTrigger>
       </div>
 
       <div className="flex flex-col gap-3">
