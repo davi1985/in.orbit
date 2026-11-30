@@ -1,4 +1,4 @@
-type SummaryResponse = {
+type Summary = {
   completed: number
   total: number
   goalsPerDay: Record<
@@ -7,8 +7,11 @@ type SummaryResponse = {
   >
 }
 
-export const getSummary = async (): Promise<SummaryResponse> => {
+type SummaryResponse = { summary: Summary }
+
+export const getSummary = async (): Promise<Summary> => {
   const response = await fetch('http://localhost:3333/summary')
-  const data = await response.json()
-  return data.summary
+  const { summary }: SummaryResponse = await response.json()
+
+  return summary
 }
