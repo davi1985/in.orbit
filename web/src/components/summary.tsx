@@ -1,14 +1,14 @@
-import { CheckCircle2, Plus } from 'lucide-react'
-import { InOrbitIcon } from './in-orbit-icon'
-import { Button } from './ui/button'
-import { DialogClose } from './ui/dialog'
-import { OutlineButton } from './ui/outline-button'
-import { Progress, ProgressIndicator } from './ui/progress-bar'
-import { Separator } from './ui/separator'
 import { useQuery } from '@tanstack/react-query'
-import { getSummary } from '../http/get-summary'
 import dayjs from 'dayjs'
 import ptBR from 'dayjs/locale/pt-br'
+import { CheckCircle2, Plus } from 'lucide-react'
+import { getSummary } from '../http/get-summary'
+import { InOrbitIcon } from './in-orbit-icon'
+import { PendingGoals } from './pending-goals'
+import { Button } from './ui/button'
+import { DialogClose } from './ui/dialog'
+import { Progress, ProgressIndicator } from './ui/progress-bar'
+import { Separator } from './ui/separator'
 
 dayjs.locale(ptBR)
 
@@ -61,22 +61,7 @@ export const Summary = () => {
 
         <Separator />
 
-        <div className="flex gap-3 flex-wrap">
-          <OutlineButton>
-            <Plus className="size-4 text-zinc-600" />
-            Estudar Inglês
-          </OutlineButton>
-
-          <OutlineButton>
-            <Plus className="size-4 text-zinc-600" />
-            Correr
-          </OutlineButton>
-
-          <OutlineButton>
-            <Plus className="size-4 text-zinc-600" />
-            Nadar
-          </OutlineButton>
-        </div>
+        <PendingGoals />
 
         <div className="flex flex-col gap-6">
           <h2 className="text-xl font-medium">Sua semana</h2>
