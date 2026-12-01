@@ -21,7 +21,7 @@ import { useQueryClient } from '@tanstack/react-query'
 
 const createGoalForm = z.object({
   title: z.string().min(1, 'Informe a atividade que deseja atualizar'),
-  desiredWeeklyFrequency: z.coerce.number().min(1).max(7),
+  desiredWeeklyFrequency: z.number().min(1).max(7),
 })
 
 type CreateGoalForm = z.infer<typeof createGoalForm>
@@ -105,7 +105,7 @@ export const CreateGoal = () => {
                 render={({ field }) => {
                   return (
                     <RadioGroup
-                      onValueChange={field.onChange}
+                      onValueChange={(value) => field.onChange(Number(value))}
                       value={String(field.value)}
                     >
                       {days.map(({ value, emoji }) => (
