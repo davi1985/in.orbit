@@ -21,7 +21,6 @@ export const Summary = () => {
 
   if (!data) return null
 
-  console.log({ data })
   const firstDayOfWeek = dayjs().startOf('week').format('DD MMM')
   const lastDayOfWeek = dayjs().endOf('week').format('DD MMM')
 
