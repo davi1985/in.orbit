@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
-import { z } from 'zod'
 import { getWeekPendingGoals } from '../../features/get-week-pending-goals'
+import { errorResponseSchema, pendingGoalsResponseSchema } from '../contracts'
 
 export const getPendingRoute: FastifyPluginAsyncZod = async app => {
   app.get(
@@ -8,18 +8,13 @@ export const getPendingRoute: FastifyPluginAsyncZod = async app => {
     {
       schema: {
         tags: ['goals'],
-        description: 'Get the goals pending for the current week',
+        summary: 'List pending goals',
+        description:
+          'Returns every goal tracked for the current week together with how many times it was completed.',
+        operationId: 'getWeekPendingGoals',
         response: {
-          200: z.object({
-            pendingGoals: z.array(
-              z.object({
-                id: z.string(),
-                title: z.string(),
-                desiredWeeklyFrequency: z.number(),
-                completionCount: z.number(),
-              })
-            ),
-          }),
+          200: pendingGoalsResponseSchema,
+          500: errorResponseSchema,
         },
       },
     },

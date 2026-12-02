@@ -1,6 +1,10 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
-import { z } from 'zod'
 import { createGoal } from '../../features/create-goal'
+import {
+  createGoalBodySchema,
+  createGoalResponseSchema,
+  errorResponseSchema,
+} from '../contracts'
 
 export const createGoalRoute: FastifyPluginAsyncZod = async app => {
   app.post(
@@ -8,20 +12,15 @@ export const createGoalRoute: FastifyPluginAsyncZod = async app => {
     {
       schema: {
         tags: ['goals'],
-        description: 'Create a new goal',
-        body: z.object({
-          title: z.string(),
-          desiredWeeklyFrequency: z.number().int().min(1).max(7),
-        }),
+        summary: 'Create a goal',
+        description:
+          'Creates a new weekly goal with a target number of completions between 1 and 7.',
+        operationId: 'createGoal',
+        body: createGoalBodySchema,
         response: {
-          201: z.object({
-            goal: z.object({
-              title: z.string(),
-              desiredWeeklyFrequency: z.number(),
-              id: z.uuid(),
-              createdAt: z.date(),
-            }),
-          }),
+          201: createGoalResponseSchema,
+          400: errorResponseSchema,
+          500: errorResponseSchema,
         },
       },
     },
