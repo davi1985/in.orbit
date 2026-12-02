@@ -7,10 +7,22 @@ export const createGoalRoute: FastifyPluginAsyncZod = async app => {
     '/goals',
     {
       schema: {
+        tags: ['goals'],
+        description: 'Create a new goal',
         body: z.object({
           title: z.string(),
           desiredWeeklyFrequency: z.number().int().min(1).max(7),
         }),
+        response: {
+          201: z.object({
+            goal: z.object({
+              title: z.string(),
+              desiredWeeklyFrequency: z.number(),
+              id: z.uuid(),
+              createdAt: z.date(),
+            }),
+          }),
+        },
       },
     },
     async (request, reply) => {

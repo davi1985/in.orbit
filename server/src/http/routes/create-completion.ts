@@ -7,19 +7,24 @@ export const createCompletionRoute: FastifyPluginAsyncZod = async app => {
     '/completions',
     {
       schema: {
+        tags: ['goals'],
+        description: 'Complete a goal',
         body: z.object({
           goalId: z.string(),
         }),
+        response: {
+          201: z.null(),
+        },
       },
     },
     async (request, reply) => {
       const { goalId } = request.body
 
-      const { goalCompletion } = await createGoalCompletion({
+      await createGoalCompletion({
         goalId,
       })
 
-      return reply.status(201).send({ goalCompletion })
+      return reply.status(201).send(null)
     }
   )
 }

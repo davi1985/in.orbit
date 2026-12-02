@@ -1,10 +1,40 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
+import { z } from 'zod'
 import { getWeekSummary } from '../../features/get-week-summary'
 
 export const getWeekSummaryRoute: FastifyPluginAsyncZod = async app => {
-  app.get('/summary', async () => {
-    const { summary } = await getWeekSummary()
+  app.get(
+    '/summary',
+    {
+      schema: {
+        tags: ['goals'],
+        description: 'Get week summary',
+        response: {
+          200: z.object({
+            summary: z.object({
+              completed: z.number(),
+              total: z.number().nullable(),
+              goalsPerDay: z
+                .record(
+                  z.string(),
+                  z.array(
+                    z.object({
+                      id: z.string(),
+                      title: z.string(),
+                      completedAt: z.string(),
+                    })
+                  )
+                )
+                .nullable(),
+            }),
+          }),
+        },
+      },
+    },
+    async (_, reply) => {
+      const { summary } = await getWeekSummary()
 
-    return { summary }
-  })
+      return reply.status(200).send({ summary })
+    }
+  )
 }

@@ -19,7 +19,7 @@ export const getWeekSummary = async () => {
         createdAt: goals.createdAt,
       })
       .from(goals)
-      .where(lte(goals.createdAt, lastDayOfWeek)),
+      .where(lte(goals.createdAt, lastDayOfWeek))
   )
 
   const goalsCompletedInWeek = db.$with('goals_completed_in_week').as(
@@ -37,9 +37,9 @@ export const getWeekSummary = async () => {
       .where(
         and(
           gte(goalCompletions.createdAt, firstDayOfWeek),
-          lte(goalCompletions.createdAt, lastDayOfWeek),
-        ),
-      ),
+          lte(goalCompletions.createdAt, lastDayOfWeek)
+        )
+      )
   )
 
   const goalsCompletedByWeekDay = db.$with('goals_completed_by_week_day').as(
@@ -58,20 +58,23 @@ export const getWeekSummary = async () => {
       })
       .from(goalsCompletedInWeek)
       .groupBy(goalsCompletedInWeek.completedAtDate)
-      .orderBy(desc(goalsCompletedInWeek.completedAtDate)),
+      .orderBy(desc(goalsCompletedInWeek.completedAtDate))
   )
 
   const result = await db
     .with(goalsCreatedUpToWeek, goalsCompletedInWeek, goalsCompletedByWeekDay)
     .select({
       completed: sql`(SELECT COUNT(*) FROM ${goalsCompletedInWeek})`.mapWith(
-        Number,
+        Number
       ),
       total:
         sql`(SELECT SUM(${goalsCreatedUpToWeek.desiredWeeklyFrequency}) FROM ${goalsCreatedUpToWeek})`.mapWith(
-          Number,
+          Number
         ),
-      goalsPerDay: sql`
+      goalsPerDay: sql<Record<
+        string,
+        Array<{ id: string; title: string; completedAt: string }>
+      > | null>`
         JSON_OBJECT_AGG(
           ${goalsCompletedByWeekDay.completedAtDate},
           ${goalsCompletedByWeekDay.completions}
